@@ -36,8 +36,8 @@ def _asset_version():
     return h.hexdigest()[:8]
 ASSETV = _asset_version()
 
-def render(slug, title, lead, body, depth, canon_path):
-    R = '../' * depth
+def render(slug, title, lead, body, depth, canon_path, root=None):
+    R = '../' * depth if root is None else root   # root は 404 用（サイトの根元からの絶対パス）
     nav = ''.join('<a href="%s%s/"%s>%s</a>' % (R, s, ' aria-current="page"' if s == slug else '', e(t)) for s, t in site['nav'])
     cta = site.get('cta')
     if cta: nav += '<a class="cta" href="%s%s/">%s</a>' % (R, cta['slug'], e(cta['label']))
@@ -79,15 +79,8 @@ for n in news:
     urls.append(site['origin'] + '/news/%s/' % n['id'])
 
 # 404（どの階層からでも表示できるよう、サイトの根元を絶対パスで指す）
-bp = site['base_path']
 nf = render('404', 'ページが見つかりません', 'お探しのページは、移動または削除された可能性があります。',
-            '<p><a class="btn" href="{{R}}">トップページへ戻る</a></p>', 0, '/404.html')
-nf = nf.replace('href="assets/', 'href="%s/assets/' % bp).replace('src="assets/', 'src="%s/assets/' % bp)
-nf = nf.replace('href="favicon', 'href="%s/favicon' % bp).replace('src="favicon', 'src="%s/favicon' % bp).replace('href="apple-touch-icon', 'href="%s/apple-touch-icon' % bp)
-nf = nf.replace('href="about/', 'href="%s/about/' % bp)
-for s, _ in site['nav']:
-    nf = nf.replace('href="%s/"' % s, 'href="%s/%s/"' % (bp, s))
-nf = nf.replace('href=""', 'href="%s/"' % bp).replace('href="privacy/"', 'href="%s/privacy/"' % bp)
+            '<p><a class="btn" href="{{R}}">トップページへ戻る</a></p>', 0, '/404.html', root=site['base_path'] + '/')
 write('404.html', nf)
 
 if site.get('noindex'):
