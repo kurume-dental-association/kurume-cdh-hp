@@ -411,3 +411,10 @@
 - 2026-12-27（作業ブランチ）：セキュリティ点検（ユーザー依頼）。重大な問題 0件。小さな注意2点を直した：①入試ページのPDF10点（`assets/pdf/admission/`）の作成日時・更新日時を除いた（表示は、変わらないことを確認）。②`assets/images/jda-tv-banner.jpg` の、撮影情報・XMPの入れ物を除いた（中身は空だった。画像の中身は、変わらない）。メールアドレス・鍵・XMLのリポジトリ混入、外部CDN、旧サイトへのリンクは、なし。こちらから確認できない項目（GitHub の保護設定・二段階認証・権限、formzu の通知先と「投稿履歴」メール、掲載同意、保存期間7年）は、ユーザー側で確認。保護者会誌PDF2点（各11〜13MB）は、安全面ではなく、表示の重さの注意。
 - 2026-12-27：`main`（470cd46）に反映し、公開を更新した（Actions 成功）。内容：セキュリティ点検で、入試ページのPDF10点の作成日時と、画像1点の付随情報を除去。
 - 2026-12-28（作業ブランチ）：**独自ドメインを変更（ユーザー決定）：`kcdh.jp` → `kurume-cdh.jp`**。2026-12-27 に、お名前.com で取得済み（公開アドレスは `https://kurume-cdh.jp/`、wwwなし）。上の「独自ドメインの方針」の `kcdh.jp` は、すべて `kurume-cdh.jp` に読み替える（DNSの `A` レコード4つ、順番①〜⑤、④は使えるようになる前に `main` へ入れない、は、そのまま）。手順書（`docs/domain-setup.md`、`docs/domain-request-for-association.md`、`docs/forms-formzu.md`）のドメイン名を、`kurume-cdh.jp` に直した。`data/site.json` の `origin`・`base_path` と `CNAME` は、まだ変えていない（手順①〜③の後）。次は、①リポジトリの Organization への移動。
+
+## リポジトリの移動（2026-12-28、独自ドメインの手順①完了）
+- リポジトリを、個人アカウントから Organization `kurume-dental-association` へ移した（ユーザー）。現在：`kurume-dental-association/kurume-cdh-hp`（Public、`main`）。上の「運用」の `yoshidadent-lgtm/kurume-cdh-hp` は、移動前の記録。
+- 現在の公開アドレス：`https://kurume-dental-association.github.io/kurume-cdh-hp/`（ユーザー確認。このセッションの環境からは、接続して確認できない）。
+- 旧アドレス（`https://yoshidadent-lgtm.github.io/kurume-cdh-hp/`）は、移動後は使えない前提で扱う（GitHub Pages のアドレスは、移動しても転送されない）。旧アドレスが残っている所：`data/site.json` の `origin`（canonical など）、formzu の5フォームの「トップページURL」と「個人情報の取扱い」のアドレス、LINE側のリンク（`docs/line-links.md`）、`docs/publish-pages.md`・`docs/forms-formzu.md`。
+- 次は、手順②の残り：お名前.com で、`kurume-cdh.jp` の `A` レコード4つ（185.199.108.153／109.153／110.153／111.153）を登録。そのあと、③Pages のカスタムドメイン設定 → ④サイト側の設定 → ⑤確認して `main` へ。
+- Pages の設定・権限・セッション接続のうち、Pages の設定画面と権限は、未確認（このセッションの環境からは読めない）。
