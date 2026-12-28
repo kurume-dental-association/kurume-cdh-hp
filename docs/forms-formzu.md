@@ -36,11 +36,11 @@
 - スマホで、入力しやすいか。
 - privacy ページの【要確認】（残り：項目の最終確認、第三者提供、保存期間、未成年の同意、制定日）を 0 にする。
 
-## 独自ドメイン（`kcdh.jp`）に替えたときの、formzu 側の作業（ユーザーの画面で行う）
+## 独自ドメイン（`kurume-cdh.jp`）に替えたときの、formzu 側の作業（ユーザーの画面で行う）
 5つのフォームごとに、次の2か所のアドレスを、新しいものに直す。直さないと、旧アドレス（`https://yoshidadent-lgtm.github.io/kurume-cdh-hp/`）が残り、リンク切れになる。
-1. **トップページURL**（フォーム基本情報）：`https://kcdh.jp/`
-2. **個人情報の取扱いについて本文**（フォーム基本情報の画面）の、アドレスの行：今は `https://yoshidadent-lgtm.github.io/kurume-cdh-hp/privacy/` → `https://kcdh.jp/privacy/`（文章は、そのまま）
-3. 「Favicon URL」の欄は、空欄でも動く。入れるなら `https://kcdh.jp/favicon-32.png`（任意）
+1. **トップページURL**（フォーム基本情報）：`https://kurume-cdh.jp/`
+2. **個人情報の取扱いについて本文**（フォーム基本情報の画面）の、アドレスの行：今は `https://yoshidadent-lgtm.github.io/kurume-cdh-hp/privacy/` → `https://kurume-cdh.jp/privacy/`（文章は、そのまま）
+3. 「Favicon URL」の欄は、空欄でも動く。入れるなら `https://kurume-cdh.jp/favicon-32.png`（任意）
 
 対象のフォーム（ID）：お問い合わせ `S178838347`、オープンキャンパス `S831563449`、学校見学会 `S651613098`、資料請求 `S696863216`、卒業生の名簿 `S39042479`。
 
