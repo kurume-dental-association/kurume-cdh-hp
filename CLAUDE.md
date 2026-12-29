@@ -414,3 +414,17 @@
 - 2026-12-28（作業ブランチ）：独自ドメインの準備。リポジトリの移動（手順①）は完了。Verified domains の認証と DNS（A×4、www の CNAME、TXT）は登録済み（ユーザー）。`data/site.json` の `origin` を `https://kurume-cdh.jp`、`base_path` を空にし、`CNAME` を追加（`build`・`check_site` 重大な問題 0件）。`main` には未反映。次は、ユーザーが Pages の Custom domain を保存 → DNS check → 「main に push して」。公開中の通常ページは相対パスなので、保存してから `main` に反映するまでの間も表示される（崩れるのは `404.html` のみ）。Actions で公開する方式では `CNAME` ファイルは使われず、Settings の Custom domain が有効になる。
 - 2026-12-28（作業ブランチ）：404 の画面の、フッター・ロゴ・ボタン・下のバーのリンクが、深い階層でずれる不具合を直した（`tools/build.py`：404 は、すべてサイトの根元からの絶対パスで生成）。独自ドメインの準備と一緒に、`main` に反映する。
 - 2026-12-29：Pages の Custom domain（`kurume-cdh.jp`）の DNS check が通り（ユーザー確認）、`main`（1de2514）に反映して公開を更新した（Actions 成功）。内容：独自ドメインへの切り替え（`origin`・`base_path`・`CNAME`）、404 の画面のリンクの修正。残り：Enforce HTTPS、`https://kurume-cdh.jp/` の表示確認、formzu の5フォームのアドレスの直し（学校）、旧サイトからの転送（公開後）。
+
+## 独自ドメインの公開と formzu の修正（2026-12-30 記録）
+- **独自ドメインの公開は完了：** `https://kurume-cdh.jp/`。`main`（1de2514）で公開中。Organization の Verified domain、Pages の Custom domain、DNS check、Enforce HTTPS まで設定済み。トップが開くことは、ユーザー確認済み。リポジトリは `kurume-dental-association/kurume-cdh-hp`（上の「運用」の個人アカウントは、移動前の記録）。
+- **formzu の5フォームの修正は完了**（ユーザーの画面の写真で確認）：「トップページURL」を `https://kurume-cdh.jp/`（オープンキャンパスは末尾の `/` なし）に、「個人情報の取扱い」のリンクを `https://kurume-cdh.jp/privacy/` に直した。
+  - 資料請求：個人情報の本文の利用目的を「資料請求の受付と、資料の発送のためだけに利用します」に修正。
+  - 卒業生の名簿：本文の冒頭（利用目的の文）が欠けていたため、「卒業生名簿の内容変更の受付と、本校からのご連絡のためだけに利用します」の文で入れ直した。
+  - 学校見学会・資料請求・卒業生の名簿は、投稿者特定機能が「無効」。
+- 残り・未確認：
+  - 各フォームの試し送信（「トップページへ戻る」と個人情報のリンクが、新しいアドレスで開くか）。
+  - 自動返信メールの本文に、旧アドレスがないかの確認。
+  - オープンキャンパスのフォームの公開停止日時が「2027年3月11日 0時0分」。3月11日も受け付けるなら、3月12日 0時0分に直す。
+  - LINE 側のサイトへのリンク（`docs/line-links.md`）。
+  - `https://www.kurume-cdh.jp/` から、wwwなしへ移るかの確認。
+  - 旧サイト（`/kdhs/`）からの 301 転送（学校の担当者）。
